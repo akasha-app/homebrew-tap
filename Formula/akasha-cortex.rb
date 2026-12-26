@@ -1,7 +1,7 @@
 class AkashaCortex < Formula
   desc "Memory of an AI agent, kept on your computer"
   homepage "https://github.com/akasha-app/akasha-cortex"
-  version "0.6.0"
+  version "0.6.1"
   license "MIT"
 
   # The release attaches the program prebuilt for each target;
@@ -11,17 +11,17 @@ class AkashaCortex < Formula
     depends_on arch: :arm64
 
     url "https://github.com/akasha-app/akasha-cortex/releases/download/v#{version}/akasha-cortex-v#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "9fc0cd8bdab692d5ca2f2c11331bd17f4852f3fc55188cc51b3e25f262d987a1"
+    sha256 "b1d7c02ef9c5fc3cb9002724540393c52a4ad2fa1621231210e72a5d27302174"
   end
 
   on_linux do
     on_intel do
       url "https://github.com/akasha-app/akasha-cortex/releases/download/v#{version}/akasha-cortex-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "eeeb6564e84d730fae47dd99bbee4ed954f253ecf34e90a9139e45975a140448"
+      sha256 "29d162a76e655696ffa09c53649381bb2ca7de58a4fe7fdad4c0559a3ae49622"
     end
     on_arm do
       url "https://github.com/akasha-app/akasha-cortex/releases/download/v#{version}/akasha-cortex-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "a92111feb55b8134eea1e4a7752a89f8fe2c2b91a542b954d7cb86d2a4350296"
+      sha256 "f13b2c7d005ec478c1fb3b69b3705bbddeebfa455f27499ad36348ed2fcd5cdd"
     end
   end
 
