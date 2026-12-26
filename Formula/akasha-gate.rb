@@ -1,7 +1,7 @@
 class AkashaGate < Formula
   desc "Let an AI assistant act outside only within the limits you set"
   homepage "https://github.com/akasha-app/akasha-gate"
-  version "0.2.5"
+  version "0.3.0"
   license "MIT"
 
   # The release attaches the program prebuilt for each target;
@@ -11,17 +11,17 @@ class AkashaGate < Formula
     depends_on arch: :arm64
 
     url "https://github.com/akasha-app/akasha-gate/releases/download/v#{version}/akasha-gate-v#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "d9dcbef4fd54690979cd9860584c717b0db66ab97a77256a90482853d7a3c10b"
+    sha256 "23ac95cd635fafdfeac53d979d48616a9114eb97313e65a88bf9d43bbff3cec8"
   end
 
   on_linux do
     on_intel do
       url "https://github.com/akasha-app/akasha-gate/releases/download/v#{version}/akasha-gate-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "fe640fd07b89d682ec3d91d85702dc68a1f637587459a6b9a18e4c8f86635b0e"
+      sha256 "ff1c03284b542672478ae0c31d1d63b98ab23d24551580acd0720b92394a884c"
     end
     on_arm do
       url "https://github.com/akasha-app/akasha-gate/releases/download/v#{version}/akasha-gate-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "ddb7e76fcf54e443dbc863f386de471e25b763ea49af9e782a42e4acc541025f"
+      sha256 "fa779c11117b8507e5852a0a6768bacecbe6df211dad3489c7893207631d3de8"
     end
   end
 
