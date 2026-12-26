@@ -40,21 +40,21 @@ jobs:
       SHA256: ${{ github.event.inputs.sha256 || github.event.client_payload.sha256 }}
     steps:
       - uses: actions/checkout@v7
-      - run: bash scripts/update.sh "$FORMULA" "$VERSION" "$SHA256"
-      - name: Commit and push
+      - name: Update, commit and push
         run: |
-          git diff
-          if git diff --quiet; then
-            echo "$FORMULA is at $VERSION already"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update $FORMULA to $VERSION"
-          # Projects released together dispatch together. Each run changes a
-          # formula of its own, so one that comes second goes on top.
+          # Projects released together dispatch together, so another run may
+          # push first. Then this one starts over from what is there.
           for _ in 1 2 3 4 5; do
-            git push && exit 0
-            git pull --rebase
+            git fetch origin main
+            git reset --hard origin/main
+            bash scripts/update.sh "$FORMULA" "$VERSION" "$SHA256"
+            if git diff --exit-code; then
+              echo "Nothing to change"
+              exit 0
+            fi
+            git commit -am "Update $FORMULA to $VERSION"
+            git push origin HEAD:main && exit 0
           done
           exit 1
