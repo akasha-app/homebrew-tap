@@ -1,0 +1,60 @@
+name: Update
+
+# The release workflows of akasha-app's projects dispatch here once a
+# release's archives are attached; a run by hand takes the same values.
+#
+# `formula` is the formula to move to the release, `version` its tag, and
+# `sha256` the checksums of its archives as `<target>=<sha256>` pairs
+# separated by spaces.
+on:
+  repository_dispatch:
+    types: [update]
+  workflow_dispatch:
+    inputs:
+      formula:
+        description: The formula to update (e.g. akasha-cortex)
+        required: true
+        type: string
+      version:
+        description: The release tag (e.g. v0.1.0)
+        required: true
+        type: string
+      sha256:
+        description: The SHA-256 of each archive, as `<target>=<sha256>` pairs separated by spaces
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # The values reach the script through the environment, so their text can
+    # never be read as shell.
+    env:
+      FORMULA: ${{ github.event.inputs.formula || github.event.client_payload.formula }}
+      VERSION: ${{ github.event.inputs.version || github.event.client_payload.version }}
+      SHA256: ${{ github.event.inputs.sha256 || github.event.client_payload.sha256 }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/update.sh "$FORMULA" "$VERSION" "$SHA256"
+      - name: Commit and push
+        run: |
+          git diff
+          if git diff --quiet; then
+            echo "$FORMULA is at $VERSION already"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update $FORMULA to $VERSION"
+          # Projects released together dispatch together. Each run changes a
+          # formula of its own, so one that comes second goes on top.
+          for _ in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase
+          done
+          exit 1
