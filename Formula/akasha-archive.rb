@@ -1,7 +1,7 @@
 class AkashaArchive < Formula
   desc "Keep finished writing readable and easy to find"
   homepage "https://github.com/akasha-app/akasha-archive"
-  version "0.4.1"
+  version "0.5.0"
   license "MIT"
 
   # The release attaches the program prebuilt for each target;
@@ -11,17 +11,17 @@ class AkashaArchive < Formula
     depends_on arch: :arm64
 
     url "https://github.com/akasha-app/akasha-archive/releases/download/v#{version}/akasha-archive-v#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "88e60c96bcea2d38793a9f6b02062bc4acea71994ee8bc0f2bde7e749ef08afc"
+    sha256 "7ffdf51a87a54bcc53b18c9f16ba8b6930695da703143e69f7e15d848dc59085"
   end
 
   on_linux do
     on_intel do
       url "https://github.com/akasha-app/akasha-archive/releases/download/v#{version}/akasha-archive-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "ebb62e539fab334986a7179d6aad260af46dc39ee9fc569f1523bd10615245c8"
+      sha256 "6fa8a871b9cacd8114ec494ae4f5f46406907109203282683524256113ea1ade"
     end
     on_arm do
       url "https://github.com/akasha-app/akasha-archive/releases/download/v#{version}/akasha-archive-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "cf4e80493b233a1804676d1b4e778e7784a1180a1f54a020e7edf6ff035f796a"
+      sha256 "045a21b2f8d154055f891575d92ac9ca9a0c8e85afb4add9db2ab75aaa21531b"
     end
   end
 
