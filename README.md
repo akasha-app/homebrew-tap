@@ -8,15 +8,16 @@ brew trust akasha-app/tap
 brew install akasha-app/tap/akasha
 ```
 
-This installs Akasha with Cortex, Archive and Gate, and bubblewrap on Linux.
-Homebrew loads the components only from a trusted tap. To leave one out, name
-it, as in `--without-akasha-gate`. Each can also be installed alone:
+This installs Akasha with Cortex and Archive, and bubblewrap on Linux. Gate is
+built into Akasha. Homebrew loads the components only from a trusted tap. To
+leave one out, name it, as in `--without-akasha-archive`. Each can also be
+installed alone:
 
 | Install | What it is |
 | --- | --- |
 | `brew install akasha-app/tap/akasha-cortex` | [Cortex](https://github.com/akasha-app/akasha-cortex), the memory |
 | `brew install akasha-app/tap/akasha-archive` | [Archive](https://github.com/akasha-app/akasha-archive), which keeps finished writing |
-| `brew install akasha-app/tap/akasha-gate` | [Gate](https://github.com/akasha-app/akasha-gate), the way to the outside |
+| `brew install akasha-app/tap/akasha-gate` | [Gate](https://github.com/akasha-app/akasha-gate), the way to the outside, for use without Akasha |
 
 They run on macOS with Apple silicon, and on Linux on x86_64 or ARM64 with
 glibc 2.39 or later, such as Ubuntu 24.04.

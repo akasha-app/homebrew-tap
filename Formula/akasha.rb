@@ -4,11 +4,11 @@ class Akasha < Formula
   version "0.9.0"
   license "MIT"
 
-  # Akasha uses these when they are installed, and a secretary has no memory,
-  # no archive and no way to the outside without them.
+  # Akasha uses these when they are installed, and a secretary has no memory
+  # and no archive without them. Gate, the way to the outside, is a part of
+  # Akasha itself.
   depends_on "akasha-app/tap/akasha-archive" => :recommended
   depends_on "akasha-app/tap/akasha-cortex" => :recommended
-  depends_on "akasha-app/tap/akasha-gate" => :recommended
 
   # The release attaches the program prebuilt for each target;
   # .github/workflows/update.yml moves the version and every sha256 to a new
