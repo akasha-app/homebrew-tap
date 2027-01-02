@@ -1,7 +1,7 @@
 class Akasha < Formula
   desc "Turn an AI agent into a secretary of your own"
   homepage "https://github.com/akasha-app/akasha"
-  version "0.17.0"
+  version "0.18.0"
   license "MIT"
 
   # Akasha uses these when they are installed, and a secretary has no memory
@@ -17,7 +17,7 @@ class Akasha < Formula
     depends_on arch: :arm64
 
     url "https://github.com/akasha-app/akasha/releases/download/v#{version}/akasha-v#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "541bd5ec32390d6a309cbdc609fb28aabbd89d9b4c0183390ac686c74915a1fc"
+    sha256 "97ee830e4086f2f6e1ae7d0f37b7b9dc1eafe9ea29dd97a23019eb35a7dcf50b"
   end
 
   on_linux do
@@ -26,11 +26,11 @@ class Akasha < Formula
 
     on_intel do
       url "https://github.com/akasha-app/akasha/releases/download/v#{version}/akasha-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "75d218bb5673f1cbc719b49a6d61caa6b4cf47d11389341a51e7e0ba8085f21b"
+      sha256 "67e83206c496db624001bf93c2236f27008dec918c95b50857bf8e8ead2545cf"
     end
     on_arm do
       url "https://github.com/akasha-app/akasha/releases/download/v#{version}/akasha-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "f5d7b9c8557bfab6bca56e8e996546e493fa875f3850e3e51320950097b9b742"
+      sha256 "1a321e61e7a1bc0e7f248bc497761e612f34638d37a3b721133c7eb2457ba992"
     end
   end
 
